@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+backend/uploads/campaigns/*
+!backend/uploads/campaigns/.gitkeep
+backend/uploads/certificates/*
+!backend/uploads/certificates/.gitkeep
+.env

@@ -1,0 +1,136 @@
+.detail-page { padding: 40px 0 80px; }
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: start;
+}
+
+.detail-breadcrumb { margin-bottom: 20px; }
+.detail-breadcrumb a { color: var(--sage); font-size: 0.88rem; font-weight: 500; }
+
+.detail-badges { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.detail-meta { font-size: 0.86rem; color: var(--ink-mid); margin-bottom: 24px; }
+
+.detail-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  margin-bottom: 32px;
+}
+
+.detail-body p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-mid);
+  margin-bottom: 16px;
+}
+
+/* Updates */
+.updates-section { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border); }
+.updates-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+.update-item {
+  padding: 14px 16px;
+  border-left: 3px solid var(--sage);
+  margin-bottom: 14px;
+  background: var(--sage-pale);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.update-date { font-size: 0.75rem; color: var(--sage); font-weight: 600; margin-bottom: 4px; display: block; }
+.update-item p { font-size: 0.88rem; color: var(--ink-mid); }
+
+/* Donors */
+.donor-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.donor-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.donor-name { font-size: 0.88rem; color: var(--ink); }
+.donor-msg  { font-size: 0.82rem; color: var(--ink-light); font-style: italic; margin-top: 2px; }
+
+/* Sidebar */
+.detail-sidebar { position: sticky; top: 80px; }
+
+.sidebar-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar-amount {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--sage);
+}
+.sidebar-goal { font-size: 0.85rem; color: var(--ink-mid); margin-top: 2px; }
+
+.sidebar-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-bottom: 24px;
+}
+
+.sidebar-donate { width: 100%; justify-content: center; margin-bottom: 12px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .detail-layout { grid-template-columns: 1fr; }
+  .detail-sidebar { position: static; }
+}
+
+/* ── Bank Info ── */
+.campaign-payment-info { margin-bottom: 32px; }
+.campaign-bank-card {
+  background: var(--cream); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 16px; margin-bottom: 12px;
+}
+.bank-detail-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+}
+.bank-detail-row:last-child { border-bottom: none; }
+.bank-detail-row span { color: var(--ink-light); }
+.bank-detail-row strong { color: var(--ink); }
+.campaign-qr { margin-top: 12px; }
+.campaign-qr-img { width: 130px; height: 130px; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; }
+
+/* ── Verified Donors ── */
+.verified-note { font-size: 0.82rem; color: var(--ink-light); margin-bottom: 14px; }
+.donor-verified-badge {
+  display: inline-block; margin-left: 8px;
+  font-size: 0.72rem; color: #28a745; font-weight: 700;
+  background: #d4edda; padding: 2px 8px; border-radius: 10px;
+}

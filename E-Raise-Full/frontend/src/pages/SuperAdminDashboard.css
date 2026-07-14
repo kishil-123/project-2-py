@@ -1,0 +1,54 @@
+@import './Dashboard.css';
+
+.sa-page { padding: 48px 0 80px; min-height: 70vh; }
+.sa-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+.sa-sub { color: var(--ink-mid); font-size: 0.95rem; }
+
+.status-pill.pending { background: #fff3cd; color: #856404; }
+
+.sa-org-list { display: flex; flex-direction: column; gap: 18px; margin-top: 20px; }
+.sa-org-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px;
+}
+.sa-org-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sa-org-name { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin: 0 0 4px; }
+.sa-org-contact { font-size: 0.85rem; color: var(--ink-mid); }
+
+.sa-org-details {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+  padding: 14px; background: var(--cream); border-radius: 10px; margin-bottom: 12px;
+}
+.sa-detail { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
+.sa-detail span { color: var(--ink-light); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.sa-doc-link { color: var(--sage); font-weight: 700; text-decoration: none; }
+.sa-doc-link:hover { text-decoration: underline; }
+
+.sa-reject-reason { font-size: 0.85rem; color: #721c24; background: #f8d7da; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; }
+
+.sa-org-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.sa-reject-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: 100%; }
+.sa-reject-form .admin-input { flex: 1; min-width: 200px; }
+
+.admin-subtabs { margin-bottom: 8px; }
+
+.sa-payment-hint {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-bottom: 12px;
+}
+
+.sa-sub-status { text-transform: capitalize; }
+.sa-sub-status-active { color: #218838; }
+.sa-sub-status-unpaid { color: #c82333; }
+.sa-sub-status-pending_verification { color: #856404; }
+.sa-sub-status-expired { color: #c82333; }
+
+.sa-report-details {
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}

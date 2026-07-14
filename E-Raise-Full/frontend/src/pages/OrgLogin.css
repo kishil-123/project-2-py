@@ -1,0 +1,243 @@
+.org-login-page { min-height: calc(100vh - 64px); display: flex; }
+
+.org-login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+
+/* Left visual panel */
+.org-login-visual {
+  background: linear-gradient(160deg, var(--sage) 0%, #7a2438 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}
+
+.visual-content { max-width: 400px; color: var(--white); }
+
+.visual-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 20px 0 16px;
+  line-height: 1.2;
+}
+
+.visual-text {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.visual-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.95);
+}
+
+/* Right form panel */
+.org-login-form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--cream);
+}
+
+.org-login-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.org-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 28px;
+}
+.org-tab {
+  flex: 1;
+  padding: 12px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-light);
+  transition: all 0.2s;
+  margin-bottom: -2px;
+}
+.org-tab.active { color: var(--sage); border-color: var(--sage); }
+
+.org-form-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.org-form-sub { font-size: 0.86rem; color: var(--ink-mid); margin-bottom: 24px; line-height: 1.5; }
+
+.org-error-banner {
+  background: var(--earth-pale);
+  color: var(--earth);
+  font-size: 0.85rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+}
+
+.org-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.org-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.org-label { font-size: 0.83rem; font-weight: 600; color: var(--ink-mid); }
+
+.org-input {
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+.org-input:focus { border-color: var(--sage); }
+
+.org-field-error { font-size: 0.78rem; color: var(--earth); }
+.org-field-hint { font-size: 0.78rem; color: var(--ink-light); }
+
+.pw-wrap { position: relative; display: flex; }
+.pw-wrap .org-input { padding-right: 42px; }
+.pw-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.org-form-extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+}
+.forgot-link { color: var(--sage); font-weight: 500; }
+
+.org-submit { width: 100%; justify-content: center; margin-bottom: 18px; }
+
+.org-switch-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+  margin-bottom: 16px;
+}
+.org-switch-link {
+  background: none;
+  border: none;
+  color: var(--sage);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.85rem;
+  padding: 0;
+}
+
+.org-back-home { text-align: center; font-size: 0.82rem; }
+.org-back-home a { color: var(--ink-light); }
+.org-back-home a:hover { color: var(--sage); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .org-login-grid { grid-template-columns: 1fr; }
+  .org-login-visual { display: none; }
+}
+@media (max-width: 480px) {
+  .org-row { grid-template-columns: 1fr; }
+}
+
+.checkbox-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.85rem; color: var(--ink-mid); cursor: pointer;
+}
+
+/* ── Subscription plan selection ── */
+.plan-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+.plan-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.plan-option:hover { border-color: var(--sage); }
+.plan-option.active {
+  border-color: var(--sage);
+  background: var(--sage-pale);
+}
+.plan-option-label { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+.plan-option-sublabel { font-size: 0.78rem; color: var(--ink-light); }
+.plan-option-amount { font-size: 0.92rem; font-weight: 700; color: var(--sage); margin-top: 4px; }
+
+@media (max-width: 480px) {
+  .plan-options { grid-template-columns: 1fr; }
+}
+
+/* ── Payment instructions (shown after org signup) ── */
+.payment-instructions-box {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 20px 0;
+  text-align: left;
+}
+.payment-instructions-title { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.payment-instructions-sub { font-size: 0.88rem; color: var(--ink-mid); margin-bottom: 12px; }
+
+.payment-detail-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.payment-detail-row:last-of-type { border-bottom: none; }
+.pd-label { font-size: 0.8rem; color: var(--ink-light); font-weight: 600; }
+.pd-value { font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+
+.payment-instructions-code {
+  margin-top: 14px;
+  padding: 14px;
+  background: #fff8e1;
+  border: 1.5px solid #ffe082;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.payment-instructions-code-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #8a6d1a; }
+.payment-instructions-code-value { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.05em; color: var(--ink); }
+.payment-instructions-code-hint { font-size: 0.8rem; color: #8a6d1a; line-height: 1.4; }

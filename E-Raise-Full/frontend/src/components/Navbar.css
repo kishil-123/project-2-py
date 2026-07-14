@@ -1,0 +1,113 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 250, 247, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-leaf { font-size: 1.3rem; }
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sage);
+}
+
+.logo-e {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--earth);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-mid);
+  transition: color 0.2s;
+}
+.navbar-link:hover,
+.navbar-link.active { color: var(--sage); }
+
+.navbar-org {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.navbar-login-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.navbar-org-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navbar-logout {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.navbar-logout:hover { color: var(--earth); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .navbar-links.open { display: flex; }
+  .navbar-org { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .navbar-login-links { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

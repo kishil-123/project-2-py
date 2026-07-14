@@ -1,0 +1,146 @@
+/* ── Design Tokens ── */
+:root {
+  --sage:       #FF8D28;
+  --sage-light: #FFA352;
+  --sage-pale:  #FFF5EC;
+  --earth:      #000000;
+  --earth-pale: #EAEAEA;
+  --ink:        #1A1A1A;
+  --ink-mid:    #555555;
+  --ink-light:  #999999;
+  --cream:      #FAF9F6;
+  --white:      #FFFFFF;
+  --border:     #E5E5E5;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  32px;
+
+  --shadow-sm:  0 1px 3px rgba(43,30,28,.08);
+  --shadow-md:  0 4px 16px rgba(43,30,28,.10);
+  --shadow-lg:  0 12px 40px rgba(43,30,28,.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ── Utilities ── */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--sage-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--sage);
+  border: 2px solid var(--sage);
+}
+.btn-outline:hover { background: var(--sage-pale); }
+
+.btn-danger {
+  background: var(--earth);
+  color: var(--white);
+}
+.btn-danger:hover { opacity: 0.88; }
+
+.btn-lg {
+  padding: 16px 36px;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+}
+
+/* ── Progress bar ── */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage), var(--sage-light));
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-sage   { background: var(--sage-pale);  color: var(--sage); }
+.badge-earth  { background: var(--earth-pale); color: var(--earth); }
+.badge-urgent { background: #FFF3CD; color: #7A5C00; }
+
+/* ── Section titles ── */
+.section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
